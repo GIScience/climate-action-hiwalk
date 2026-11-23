@@ -3,20 +3,14 @@ from datetime import timedelta
 from pathlib import Path
 
 from climatoology.base.aoi import AreaConstraint
-from climatoology.base.plugin_info import Concern, CustomAOI, PluginAuthor, PluginInfo, generate_plugin_info
+from climatoology.base.plugin_info import Concern, PluginAuthor, PluginInfo, generate_plugin_info
 
-from walkability.core.input import EXPERIMENTAL_INDICATORS, ComputeInputWalkability, WalkabilityIndicators
+from walkability.core.input import ComputeInputWalkability, WalkabilityIndicators
 
 log = logging.getLogger(__name__)
 
 
 def get_info(*, feature_flag_experimental: bool) -> PluginInfo:
-    exclude_indicators = {WalkabilityIndicators.SLOPE}
-    if not feature_flag_experimental:
-        exclude_indicators = exclude_indicators.union(EXPERIMENTAL_INDICATORS)
-
-    demo_optional_indicators = set(WalkabilityIndicators).difference(exclude_indicators)
-
     aoi_constraints = [
         [
             AreaConstraint(max_area=750),
@@ -77,8 +71,7 @@ def get_info(*, feature_flag_experimental: bool) -> PluginInfo:
         purpose=Path('resources/info/purpose.md'),
         teaser='Assess the safety, comfort, and quality of walkable infrastructure in an area of interest.',
         methodology=Path('resources/info/methodology.md'),
-        demo_input_parameters=ComputeInputWalkability(optional_indicators=demo_optional_indicators),
-        demo_aoi=CustomAOI(name='Heidelberg', path='resources/info/heidelberg_aoi.geojson'),
+        demo_input_parameters=ComputeInputWalkability(optional_indicator=WalkabilityIndicators.NONE),
         computation_shelf_life=timedelta(weeks=24),
         aoi_constraints=aoi_constraints,
     )

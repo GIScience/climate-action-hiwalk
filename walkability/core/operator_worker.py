@@ -154,7 +154,67 @@ class OperatorWalkability(BaseOperator[ComputeInputWalkability]):
         )
         paths = next(paths)
 
-        if WalkabilityIndicators.DETOURS in params.optional_indicators:
+        with self.catch_exceptions(indicator_name='Comfort Indicators', resources=resources):
+            log.info('Computing Comfort Indicators')
+            comfort_artifacts = compute_comfort_artifacts(
+                paths=paths,
+                aoi=aoi,
+                max_walking_distance_map=self.max_walking_distance_map,
+                ohsome_client=self.ohsome,
+                ors_settings=self.ors_settings,
+                resources=resources,
+            )
+            artifacts.extend(comfort_artifacts)
+            log.info('Comfort Computed')
+
+        with self.catch_exceptions(indicator_name='Path Lighting Indicator', resources=resources):
+            log.info('Computing Path Lighting Indicator')
+            light_path_artifact = path_lighting_analysis(
+                paths=paths,
+                resources=resources,
+            )
+            artifacts.extend(light_path_artifact)
+            log.info('Path Lighting Indicator Computed')
+
+        with self.catch_exceptions(indicator_name='Tactile Paving Indicator', resources=resources):
+            log.info('Computing Tactile Paving Indicator')
+            tactile_paving_artifact = tactile_paving_analysis(
+                aoi=aoi,
+                ohsome=self.ohsome,
+                resources=resources,
+            )
+            artifacts.extend(tactile_paving_artifact)
+            log.info('Tactile Paving Indicator Computed')
+
+        with self.catch_exceptions(indicator_name='Tree Shade', resources=resources):
+            log.info('Computing Tree Shade')
+            shade_artifacts = shade_analysis(
+                paths=paths,
+                tile_spec=self.shade_tiles,
+                shade_client=self.shade_client,
+                shade_config=self.shade_config,
+                resources=resources,
+            )
+            artifacts.extend(shade_artifacts)
+            log.info('Tree Shade Computed')
+
+        with self.catch_exceptions(indicator_name='Point of Interest Variety', resources=resources):
+            log.info('Computing Point of Interest Variety')
+            variety_of_pois_artifacts = variety_of_pois_analysis(
+                aoi=aoi,
+                aoi_properties=aoi_properties,
+                ohsome_client=self.ohsome,
+                resources=resources,
+            )
+            artifacts.extend(variety_of_pois_artifacts)
+            log.info('Point of Interest Variety Computed')
+
+        with self.catch_exceptions(indicator_name='Pedestrian Crossings', resources=resources):
+            log.info('Computing Pedestrian Crossings')
+            crossing_map_artifact = crossing_analysis(aoi=aoi, ohsome_client=self.ohsome, resources=resources)
+            artifacts.append(crossing_map_artifact)
+
+        if params.optional_indicator == WalkabilityIndicators.DETOURS:
             with self.catch_exceptions(indicator_name='Detour Factors', resources=resources):
                 detour_artifacts = detour_factor_analysis(
                     aoi=aoi,
@@ -165,7 +225,7 @@ class OperatorWalkability(BaseOperator[ComputeInputWalkability]):
 
                 artifacts.extend(detour_artifacts)
 
-        if WalkabilityIndicators.NATURALNESS in params.optional_indicators:
+        if params.optional_indicator == WalkabilityIndicators.NATURALNESS:
             with self.catch_exceptions(indicator_name='Greenness', resources=resources):
                 naturalness_artifacts = naturalness_analysis(
                     paths=paths,
@@ -176,76 +236,11 @@ class OperatorWalkability(BaseOperator[ComputeInputWalkability]):
 
                 artifacts.extend(naturalness_artifacts)
 
-        # disabled for now to no show silly results until we manage to build a proper utility for it
-        if WalkabilityIndicators.SLOPE in params.optional_indicators:
+        if params.optional_indicator == WalkabilityIndicators.SLOPE:
             with self.catch_exceptions(indicator_name='Slope', resources=resources):
                 slope_artifacts = compute_slope_analysis(paths=paths, s3settings=self.s3_settings, resources=resources)
                 artifacts.extend(slope_artifacts)
 
-        if WalkabilityIndicators.COMFORT in params.optional_indicators:
-            with self.catch_exceptions(indicator_name='Comfort Indicators', resources=resources):
-                log.info('Computing Comfort Indicators')
-                comfort_artifacts = compute_comfort_artifacts(
-                    paths=paths,
-                    aoi=aoi,
-                    max_walking_distance_map=self.max_walking_distance_map,
-                    ohsome_client=self.ohsome,
-                    ors_settings=self.ors_settings,
-                    resources=resources,
-                )
-                artifacts.extend(comfort_artifacts)
-                log.info('Comfort Computed')
-
-        if WalkabilityIndicators.LIGHT in params.optional_indicators:
-            with self.catch_exceptions(indicator_name='Path Lighting Indicator', resources=resources):
-                log.info('Computing Path Lighting Indicator')
-                light_path_artifact = path_lighting_analysis(
-                    paths=paths,
-                    resources=resources,
-                )
-                artifacts.extend(light_path_artifact)
-                log.info('Path Lighting Indicator Computed')
-
-        if WalkabilityIndicators.TACTILE_PAVING in params.optional_indicators:
-            with self.catch_exceptions(indicator_name='Tactile Paving Indicator', resources=resources):
-                log.info('Computing Tactile Paving Indicator')
-                tactile_paving_artifact = tactile_paving_analysis(
-                    aoi=aoi,
-                    ohsome=self.ohsome,
-                    resources=resources,
-                )
-                artifacts.extend(tactile_paving_artifact)
-                log.info('Tactile Paving Indicator Computed')
-
-        if WalkabilityIndicators.SHADE in params.optional_indicators:
-            with self.catch_exceptions(indicator_name='Tree Shade', resources=resources):
-                log.info('Computing Tree Shade')
-                shade_artifacts = shade_analysis(
-                    paths=paths,
-                    tile_spec=self.shade_tiles,
-                    shade_client=self.shade_client,
-                    shade_config=self.shade_config,
-                    resources=resources,
-                )
-                artifacts.extend(shade_artifacts)
-                log.info('Tree Shade Computed')
-
-        if WalkabilityIndicators.VARIETY_OF_POIS in params.optional_indicators:
-            with self.catch_exceptions(indicator_name='Point of Interest Variety', resources=resources):
-                log.info('Computing Point of Interest Variety')
-                variety_of_pois_artifacts = variety_of_pois_analysis(
-                    aoi=aoi,
-                    aoi_properties=aoi_properties,
-                    ohsome_client=self.ohsome,
-                    resources=resources,
-                )
-                artifacts.extend(variety_of_pois_artifacts)
-                log.info('Point of Interest Variety Computed')
-        if WalkabilityIndicators.CROSSINGS in params.optional_indicators:
-            with self.catch_exceptions(indicator_name='Pedestrian Crossings', resources=resources):
-                log.info('Computing Pedestrian Crossings')
-                crossing_map_artifact = crossing_analysis(aoi=aoi, ohsome_client=self.ohsome, resources=resources)
-                artifacts.append(crossing_map_artifact)
         return artifacts
 
     def _get_paths(self, aoi: shapely.MultiPolygon) -> gpd.GeoDataFrame:

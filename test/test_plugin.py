@@ -7,7 +7,7 @@ from climatoology.base.baseoperator import Artifact
 from climatoology.base.plugin_info import PluginInfo
 
 from test.conftest import filter_start_matcher
-from walkability.core.input import ComputeInputWalkability, WalkabilityIndicators
+from walkability.core.input import WalkabilityIndicators
 
 
 def test_plugin_info_request(operator):
@@ -21,27 +21,6 @@ def mock_detour_factor_calculation(expected_detour_factors):
     with patch('walkability.components.network_analyses.detour_analysis.get_detour_factors') as detour_factors:
         detour_factors.return_value = expected_detour_factors
         yield detour_factors
-
-
-@pytest.mark.vcr
-def test_plugin_compute_request_minimal(
-    operator,
-    small_aoi,
-    default_aoi_properties,
-    compute_resources,
-    parametrized_ohsome_client,
-):
-    operator.ohsome = parametrized_ohsome_client
-    computed_artifacts = operator.compute(
-        resources=compute_resources,
-        aoi=small_aoi,
-        aoi_properties=default_aoi_properties,
-        params=ComputeInputWalkability(),
-    )
-
-    assert len(computed_artifacts) == 6
-    for artifact in computed_artifacts:
-        assert isinstance(artifact, Artifact)
 
 
 # The test below is the only one requiring responses mocks, so the fixtures are all defined here
@@ -98,7 +77,16 @@ def ors_isochrone_api(responses_mock):
     responses_mock.post('https://api.openrouteservice.org/v2/isochrones/foot-walking/geojson', body=isochrones_body)
 
 
-def test_plugin_compute_request_all_optionals(
+@pytest.mark.parametrize(
+    'indicator, number_of_artifacts',
+    [
+        (WalkabilityIndicators.NONE, 23),
+        (WalkabilityIndicators.NATURALNESS, 25),
+        (WalkabilityIndicators.DETOURS, 25),
+        (WalkabilityIndicators.SLOPE, 25),
+    ],
+)
+def test_plugin_compute_request(
     operator,
     expected_compute_input,
     default_aoi_properties,
@@ -107,6 +95,9 @@ def test_plugin_compute_request_all_optionals(
     ohsome_api_count,
     ors_isochrone_api,
     slopes_mock,
+    mock_detour_factor_calculation,
+    indicator,
+    number_of_artifacts,
 ):
     # Too complex to test ohsome v2 with mocks
     with (
@@ -132,7 +123,7 @@ def test_plugin_compute_request_all_optionals(
     )
 
     expected_compute_input = expected_compute_input.model_copy(deep=True)
-    expected_compute_input.optional_indicators = {e for e in WalkabilityIndicators}
+    expected_compute_input.optional_indicator = indicator
 
     aoi = shapely.MultiPolygon(
         polygons=[
@@ -155,8 +146,7 @@ def test_plugin_compute_request_all_optionals(
         params=expected_compute_input,
     )
 
-    assert compute_resources.artifact_errors == {'Detour Factors': ''}
-
-    assert len(computed_artifacts) == 27
+    assert compute_resources.artifact_errors == {}
+    assert len(computed_artifacts) == number_of_artifacts
     for artifact in computed_artifacts:
         assert isinstance(artifact, Artifact)

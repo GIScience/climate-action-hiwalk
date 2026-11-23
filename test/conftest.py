@@ -182,9 +182,9 @@ def expected_detour_factors() -> pd.DataFrame:
                 1.7969363677141994,
                 1.4832090368368422,
                 1.8521635465676833,
-                1.3880294081510607,
+                2.5,
             ],
-            'id': [
+            'index': [
                 '8a1faa996847fff',
                 '8a1faa99684ffff',
                 '8a1faa996857fff',
@@ -194,8 +194,8 @@ def expected_detour_factors() -> pd.DataFrame:
                 '8a1faa996bb7fff',
             ],
         }
-    ).set_index('id')
-    return detour_factors.h3.h3_to_geo_boundary()
+    ).set_index('index')
+    return detour_factors.h3.h3_to_geo_boundary().reset_index()
 
 
 @pytest.fixture
