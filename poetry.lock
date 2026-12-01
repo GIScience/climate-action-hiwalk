@@ -216,18 +216,18 @@ files = [
 
 [[package]]
 name = "boto3"
-version = "1.43.126"
+version = "1.44.16"
 description = "The AWS SDK for Python (Boto3)"
 optional = false
 python-versions = ">=3.10"
 groups = ["main", "test"]
 files = [
-    {file = "boto3-1.43.126-py3-none-any.whl", hash = "sha256:dd701a973b02a73930e546a6a15d13edbfbedc3180bb3d55b0a88678c284ccd6"},
-    {file = "boto3-1.43.126.tar.gz", hash = "sha256:5fda4a3dd2782c134a01d1678911962c2860dd8de8cd10bef168ba1507b371a9"},
+    {file = "boto3-1.44.16-py3-none-any.whl", hash = "sha256:2cb7e76959733cdf5cc00feaf8de11c97d53e70a33bfdcb10f10ab46d9fa0a7b"},
+    {file = "boto3-1.44.16.tar.gz", hash = "sha256:dcc1302ec6bc70d7f9dd48be522e7bce1be998d1257720d1f7e8ca97d6bdea73"},
 ]
 
 [package.dependencies]
-botocore = ">=1.43.126,<1.44.0"
+botocore = ">=1.44.16,<1.45.0"
 jmespath = ">=0.7.1,<2.0.0"
 s3transfer = ">=0.19.0,<0.20.0"
 
@@ -236,14 +236,14 @@ crt = ["botocore[crt] (>=1.21.0,<2.0a0)"]
 
 [[package]]
 name = "botocore"
-version = "1.43.126"
+version = "1.44.16"
 description = "Low-level, data-driven core of boto 3."
 optional = false
 python-versions = ">=3.10"
 groups = ["main", "test"]
 files = [
-    {file = "botocore-1.43.126-py3-none-any.whl", hash = "sha256:2f2239a47025a2fa173cd145ab8803ac02b76114864bf5b66475ff1cb88e6b0a"},
-    {file = "botocore-1.43.126.tar.gz", hash = "sha256:96996af07d8b703c3cdf44863f69c0b4b8b2d1cb6976c641986ced3e38c072f3"},
+    {file = "botocore-1.44.16-py3-none-any.whl", hash = "sha256:ce4214fde5f76d3a154284cd9476c31cbaf36d744215bfde31b2b0a5fbcce385"},
+    {file = "botocore-1.44.16.tar.gz", hash = "sha256:a3a74e509c939c9ccb4f9f21ac6492aece27700b41ff8eff7c82f49f9f7cff11"},
 ]
 
 [package.dependencies]
@@ -253,21 +253,6 @@ urllib3 = ">=1.25.4,!=2.2.0,<3"
 
 [package.extras]
 crt = ["awscrt (==0.38.0)"]
-
-[[package]]
-name = "branca"
-version = "0.8.2"
-description = "Generate complex HTML+JS pages with Python"
-optional = false
-python-versions = ">=3.7"
-groups = ["main"]
-files = [
-    {file = "branca-0.8.2-py3-none-any.whl", hash = "sha256:2ebaef3983e3312733c1ae2b793b0a8ba3e1c4edeb7598e10328505280cf2f7c"},
-    {file = "branca-0.8.2.tar.gz", hash = "sha256:e5040f4c286e973658c27de9225c1a5a7356dd0702a7c8d84c0f0dfbde388fe7"},
-]
-
-[package.dependencies]
-jinja2 = ">=3"
 
 [[package]]
 name = "celery"
@@ -1175,28 +1160,6 @@ files = [
 ]
 
 [[package]]
-name = "folium"
-version = "0.20.0"
-description = "Make beautiful maps with Leaflet.js & Python"
-optional = false
-python-versions = ">=3.9"
-groups = ["main"]
-files = [
-    {file = "folium-0.20.0-py2.py3-none-any.whl", hash = "sha256:f0bc2a92acde20bca56367aa5c1c376c433f450608d058daebab2fc9bf8198bf"},
-    {file = "folium-0.20.0.tar.gz", hash = "sha256:a0d78b9d5a36ba7589ca9aedbd433e84e9fcab79cd6ac213adbcff922e454cb9"},
-]
-
-[package.dependencies]
-branca = ">=0.6.0"
-jinja2 = ">=2.9"
-numpy = "*"
-requests = "*"
-xyzservices = "*"
-
-[package.extras]
-testing = ["pytest"]
-
-[[package]]
 name = "fonttools"
 version = "4.68.0"
 description = "Tools to manipulate font files"
@@ -1511,24 +1474,6 @@ files = [
     {file = "iniconfig-2.3.1-py3-none-any.whl", hash = "sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7"},
     {file = "iniconfig-2.3.1.tar.gz", hash = "sha256:67f4b9c50da0dedf52af349e7749a80a9057a5031199791b906c3bb3ae878960"},
 ]
-
-[[package]]
-name = "jinja2"
-version = "3.1.6"
-description = "A very fast and expressive template engine."
-optional = false
-python-versions = ">=3.7"
-groups = ["main"]
-files = [
-    {file = "jinja2-3.1.6-py3-none-any.whl", hash = "sha256:85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"},
-    {file = "jinja2-3.1.6.tar.gz", hash = "sha256:0137fb05990d35f1275a587e9aee6d56da821fc83491a0fb838183be43f66d6d"},
-]
-
-[package.dependencies]
-MarkupSafe = ">=2.0"
-
-[package.extras]
-i18n = ["Babel (>=2.7)"]
 
 [[package]]
 name = "jmespath"
@@ -2007,7 +1952,7 @@ python-dateutil = ">=2.7"
 
 [[package]]
 name = "mobility-tools"
-version = "3.0.2"
+version = "4.0.0"
 description = "A library to bundle shared code between hiWalk and hiBike plugins"
 optional = false
 python-versions = ">=3.13,<3.15"
@@ -2017,7 +1962,6 @@ develop = false
 
 [package.dependencies]
 async-pmtiles = ">=0.1.0,<0.2.0"
-folium = ">=0.20.0,<0.21.0"
 geopandas = ">=1.1.1,<2.0.0"
 h3pandas = ">=0.3.0,<0.4.0"
 numpy = ">=2.3.3,<3.0.0"
@@ -2034,8 +1978,8 @@ tqdm = ">=4.67.1,<5.0.0"
 [package.source]
 type = "git"
 url = "https://gitlab.heigit.org/climate-action/utilities/mobility-tools.git"
-reference = "3.0.2"
-resolved_reference = "a0deae2de90aa3ce40723b8aee07bb153d1ab645"
+reference = "4.0.0"
+resolved_reference = "d6bd733dd357be798f1fe1ffac987838de6840bd"
 
 [[package]]
 name = "moto"
@@ -2351,18 +2295,20 @@ resolved_reference = "ecab536e1b14cba406e8d8ad1a616d57dd491a10"
 
 [[package]]
 name = "openrouteservice"
-version = "2.3.3"
-description = "Python client for requests to openrouteservice API services"
+version = "2.4.0"
+description = "Python client for requests to openrouteservice API services."
 optional = false
-python-versions = "*"
+python-versions = "<4.0,>=3.10"
 groups = ["main"]
 files = [
-    {file = "openrouteservice-2.3.3-py3-none-any.whl", hash = "sha256:a84fe298b1de7a4fb1d8aa19798687f4f66fe212e5206667c703ca2c7e5de0ce"},
-    {file = "openrouteservice-2.3.3.tar.gz", hash = "sha256:3696e0428533cf6bbcb9586c3bcfca7b5e7aaa269650ff16a862a7f61b857f4a"},
+    {file = "openrouteservice-2.4.0-py3-none-any.whl", hash = "sha256:6254559e8597d2ac54d6f9bcd03c0b210c9fafc0e04e961f56846abf559b5510"},
+    {file = "openrouteservice-2.4.0.tar.gz", hash = "sha256:39df29491b18714b84de7131e0e59d222393a6dfb2df4aab1478a20dc691ff47"},
 ]
 
 [package.dependencies]
-requests = ">=2.0"
+poetry2conda = ">=0.3.0,<0.4.0"
+requests = ">=2.31.0"
+responses = ">=0.23.1"
 
 [[package]]
 name = "packaging"
@@ -2667,6 +2613,34 @@ files = [
     {file = "pmtiles-3.8.1-py3-none-any.whl", hash = "sha256:718561bb21f8c7dd5464fdcc3b9ad0e7b1c917be60ddfdf9a5ab56b8c67f7bde"},
     {file = "pmtiles-3.8.1.tar.gz", hash = "sha256:0f594a61b37fca039f06162428781f76a4233f5beea94444702f0dc41f20f007"},
 ]
+
+[[package]]
+name = "poetry-semver"
+version = "0.1.0"
+description = "A semantic versioning library for Python"
+optional = false
+python-versions = ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*"
+groups = ["main"]
+files = [
+    {file = "poetry-semver-0.1.0.tar.gz", hash = "sha256:d809b612aa27b39bf2d0fc9d31b4f4809b0e972646c5f19cfa46c725b7638810"},
+    {file = "poetry_semver-0.1.0-py2.py3-none-any.whl", hash = "sha256:4e6349bd7231cc657f0e1930f7b204e87e33dfd63eef5cac869363969515083a"},
+]
+
+[[package]]
+name = "poetry2conda"
+version = "0.3.0"
+description = "Convert pyproject.toml to environment.yaml"
+optional = false
+python-versions = ">=3.6,<4.0"
+groups = ["main"]
+files = [
+    {file = "poetry2conda-0.3.0-py3-none-any.whl", hash = "sha256:218618d37331bd6d3d3007edcf21d71802990a0ce9c27e8bb23f739cfa82ed03"},
+    {file = "poetry2conda-0.3.0.tar.gz", hash = "sha256:574b6295ff877ff8fb56fe2034160ff9ee9db55a3f3c2faec65458e69125491b"},
+]
+
+[package.dependencies]
+poetry-semver = ">=0.1.0,<0.2.0"
+toml = ">=0.10.0,<0.11.0"
 
 [[package]]
 name = "pre-commit"
@@ -3377,19 +3351,19 @@ pytest = ">=9.0.3"
 
 [[package]]
 name = "pytest-recording"
-version = "0.14.1"
+version = "0.15.0"
 description = "A pytest plugin powered by VCR.py to record and replay HTTP traffic"
 optional = false
 python-versions = ">=3.10"
 groups = ["test"]
 files = [
-    {file = "pytest_recording-0.14.1-py3-none-any.whl", hash = "sha256:da954f116a4232aca5d7d518efab2c0f1b9421778e72913e9ad3e5777322cd62"},
-    {file = "pytest_recording-0.14.1.tar.gz", hash = "sha256:904784991ed41b78353f27a91d1a0172e314994d23f088077445cddf4f82879f"},
+    {file = "pytest_recording-0.15.0-py3-none-any.whl", hash = "sha256:837de20090e5c043d1377f402eed075ad03d825ffe033f3b5ab95f53b57ece9f"},
+    {file = "pytest_recording-0.15.0.tar.gz", hash = "sha256:af96135d60cad55836192d8e2e4186d00b4712035ead2116790956282c5b0feb"},
 ]
 
 [package.dependencies]
-pytest = ">=3.5.0"
-vcrpy = ">=2.0.1"
+pytest = ">=6.2.5"
+vcrpy = ">=4.0.2"
 
 [package.extras]
 dev = ["pytest-httpbin", "pytest-mock", "requests", "werkzeug (==3.1.9)"]
@@ -3680,7 +3654,7 @@ version = "0.26.3"
 description = "A utility library for mocking out the `requests` Python library."
 optional = false
 python-versions = ">=3.8"
-groups = ["test"]
+groups = ["main", "test"]
 files = [
     {file = "responses-0.26.3-py3-none-any.whl", hash = "sha256:74474f799334ac4f37d93b6437ecc3bb1bb5c77a8d31780a338643be2dce0af8"},
     {file = "responses-0.26.3.tar.gz", hash = "sha256:b0c11ca8131b8b227b8d5108e6ed39772222bd5aab030ed430e8f99057c4c409"},
@@ -4157,6 +4131,18 @@ xml = ["lxml"]
 zarr = ["fsspec", "kerchunk", "zarr (>=3.3.0)"]
 
 [[package]]
+name = "toml"
+version = "0.10.2"
+description = "Python Library for Tom's Obvious, Minimal Language"
+optional = false
+python-versions = ">=2.6, !=3.0.*, !=3.1.*, !=3.2.*"
+groups = ["main"]
+files = [
+    {file = "toml-0.10.2-py2.py3-none-any.whl", hash = "sha256:806143ae5bfb6a3c6e736a764057db0e6a0e05e338b5630894a5f779cabb4f9b"},
+    {file = "toml-0.10.2.tar.gz", hash = "sha256:b3bda1d108d5dd99f4a20d24d9c348e91c4db7ab1b749200bded2f839ccbe68f"},
+]
+
+[[package]]
 name = "tomli"
 version = "2.5.0"
 description = "A lil' TOML parser"
@@ -4618,19 +4604,7 @@ files = [
 [package.extras]
 test = ["pytest", "pytest-cov"]
 
-[[package]]
-name = "xyzservices"
-version = "2026.9.1"
-description = "Source of XYZ tiles providers"
-optional = false
-python-versions = ">=3.8"
-groups = ["main"]
-files = [
-    {file = "xyzservices-2026.9.1-py3-none-any.whl", hash = "sha256:af4fddac0f1fa5f7951834e2c58e10109e722be548cb1fe4f1a8e8b18cef4c09"},
-    {file = "xyzservices-2026.9.1.tar.gz", hash = "sha256:8d1a39bf6b192940cc5db5264eeefc1b20dd184f8b83b1303b078743744f5943"},
-]
-
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.13.5,<3.14"
-content-hash = "703b925d933ae91ce4abb9ea8290875d919a7294e6bbb1094bb7f88f2f3a54a6"
+content-hash = "92a72e85cbda8bf0dc7ba4310d575d7010184dc0d7a61878cbad68b429159f59"

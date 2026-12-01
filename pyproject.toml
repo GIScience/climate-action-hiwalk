@@ -17,7 +17,7 @@ dependencies = [
     "openrouteservice (>=2.3.3,<3.0.0)",
     "h3pandas (>=0.3.0,<1.0.0)",
     "numpy (>=2.3.3,<3.0.0)",
-    "mobility-tools @ git+https://gitlab.heigit.org/climate-action/utilities/mobility-tools.git@3.0.2",
+    "mobility-tools @ git+https://gitlab.heigit.org/climate-action/utilities/mobility-tools.git@4.0.0",
     "ohsome-py2 @ git+https://gitlab.heigit.org/climate-action/utilities/ohsome-py2.git@0.3.2",
     "boto3 (>=1.40.7)",
     "botocore (>=1.40.7)",
@@ -35,7 +35,7 @@ plugin = "walkability.plugin:main"
 [tool.poetry.group.test.dependencies]
 responses = "^0.26.0"
 pytest-cov = "^7.0.0"
-pytest-recording = "^0.14.0"
+pytest-recording = "^0.15.0"
 moto = "^5.2.1"
 python-dotenv = "^1.2.2"
 

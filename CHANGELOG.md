@@ -12,6 +12,7 @@ and this project mostly adheres to [Semantic Versioning](https://semver.org/spec
 - Reintroduce path count check for AOI size limit ([#434](https://gitlab.heigit.org/climate-action/plugins/walkability/-/work_items/434))
 - Set aoi size limit to area of bounding box of cologne (roughly) ([#433](https://gitlab.heigit.org/climate-action/plugins/walkability/-/work_items/433))
 - Include all "fast" indicators in computation by default and allow only one "slow" indicator at a time ([#357](https://gitlab.heigit.org/climate-action/plugins/walkability/-/work_items/357))
+- Adapt to changes in the `base_url` schema of openrouteservice-py 2.4.0 and mobility-tools 4.0.0, the new base url is now `https://api.heigit.org` requiring some but not all endpoints to prepend `/openrouteservice` to their path, this should not be part of a set base url.
 
 ### Fixed
 - Fix detour factors in integration test and add assertion check for any artifact errors ([#370](https://gitlab.heigit.org/climate-action/plugins/walkability/-/work_items/370))
