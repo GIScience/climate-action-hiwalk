@@ -19,3 +19,6 @@ cache/
 coverage.xml
 
 playground.py
+
+profile.svg
+results
