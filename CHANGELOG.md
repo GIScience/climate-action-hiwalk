@@ -14,6 +14,10 @@ and this project mostly adheres to [Semantic Versioning](https://semver.org/spec
 - Include all "fast" indicators in computation by default and allow only one "slow" indicator at a time ([#357](https://gitlab.heigit.org/climate-action/plugins/walkability/-/work_items/357))
 - Adapt to changes in the `base_url` schema of openrouteservice-py 2.4.0 and mobility-tools 4.0.0, the new base url is now `https://api.heigit.org` requiring some but not all endpoints to prepend `/openrouteservice` to their path, this should not be part of a set base url.
 - Reduce the resolution of the detour factors from h3 level 10 to level 9  ([$443](https://gitlab.heigit.org/climate-action/plugins/walkability/-/work_items/443))
+- Speed `merge_similar_slopes` up based on implementation in mobility-tools and set segment length to 30 m ([#444](https://gitlab.heigit.org/climate-action/plugins/walkability/-/work_items/444))
+
+### Removed
+- Remove `merge_similar_slopes` and implement it in mobility-tools 4.1.0 ([#444](https://gitlab.heigit.org/climate-action/plugins/walkability/-/work_items/444))
 
 ### Fixed
 - Fix detour factors in integration test and add assertion check for any artifact errors ([#370](https://gitlab.heigit.org/climate-action/plugins/walkability/-/work_items/370))

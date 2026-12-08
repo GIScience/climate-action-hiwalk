@@ -1968,7 +1968,7 @@ python-dateutil = ">=2.7"
 
 [[package]]
 name = "mobility-tools"
-version = "4.0.0"
+version = "4.1.0"
 description = "A library to bundle shared code between hiWalk and hiBike plugins"
 optional = false
 python-versions = ">=3.13,<3.15"
@@ -1994,8 +1994,8 @@ tqdm = ">=4.67.1,<5.0.0"
 [package.source]
 type = "git"
 url = "https://gitlab.heigit.org/climate-action/utilities/mobility-tools.git"
-reference = "4.0.0"
-resolved_reference = "d6bd733dd357be798f1fe1ffac987838de6840bd"
+reference = "4.1.0"
+resolved_reference = "71a332cc9ab6b27be232fea002d704e7905bda14"
 
 [[package]]
 name = "moto"
@@ -4633,4 +4633,4 @@ test = ["pytest", "pytest-cov"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.13.5,<3.14"
-content-hash = "92a72e85cbda8bf0dc7ba4310d575d7010184dc0d7a61878cbad68b429159f59"
+content-hash = "6b40ad0c36392c6f6a8e0da2bc135011df2531754a4bb87134ba221c91d7a6e1"
