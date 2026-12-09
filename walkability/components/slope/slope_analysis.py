@@ -39,11 +39,7 @@ def compute_slope_analysis(
     paths_with_slopes = get_paths_slopes(line_string_paths, s3settings, segment_length=segment_length, id_col='osm_id')
     paths_with_slopes['slope'] = paths_with_slopes['slope'].abs()
 
-    try:
-        smoothed_slopes = merge_similar_slopes(paths_with_slopes, id_col='osm_id')
-    except Exception as e:
-        log.info(f'Error occurred while merging similar slopes: {e}')
-        smoothed_slopes = paths_with_slopes
+    smoothed_slopes = merge_similar_slopes(paths_with_slopes, id_col='osm_id')
 
     slope_artifact = build_slope_artifact(path_slopes_data=smoothed_slopes, resources=resources)
     log.info('Finished Slope computation')
