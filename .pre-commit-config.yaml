@@ -1,23 +1,16 @@
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.5.0
+    rev: v5.0.0
     hooks:
-       # work around custom yaml syntax of !reference in gitlab ci
-      - id: check-yaml
-        name: Check YAML (unsafe)
-        args: [ --unsafe ]
-        files: .gitlab-ci.yml
-      # check other yaml files normally
-      - id: check-yaml
-        exclude: .gitlab-ci.yml
       - id: check-added-large-files
+        args: [ --enforce-all ]
       - id: detect-private-key
       - id: trailing-whitespace
         exclude: ^test/test_resources/approved_files/*
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.9.9
+    rev: v0.12.9
     hooks:
-      - id: ruff
+      - id: ruff-check
         args: [ --fix ]
       - id: ruff-format
   - repo: https://github.com/asottile/dead
