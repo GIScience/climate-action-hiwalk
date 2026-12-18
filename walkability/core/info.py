@@ -72,7 +72,7 @@ def get_info(*, feature_flag_experimental: bool) -> PluginInfo:
         teaser='Assess the safety, comfort, and quality of walkable infrastructure in an area of interest.',
         methodology=Path('resources/info/methodology.md'),
         demo_input_parameters=ComputeInputWalkability(optional_indicator=WalkabilityIndicators.NONE),
-        computation_shelf_life=timedelta(weeks=24),
+        computation_shelf_life=timedelta(weeks=2),
         aoi_constraints=aoi_constraints,
     )
     log.info(f'Return info {info.model_dump()}')
